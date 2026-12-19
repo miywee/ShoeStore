@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net48</TargetFramework>
+        <UseWPF>true</UseWPF>
+        <LangVersion>7.3</LangVersion>
+        <RootNamespace>ShoeStore</RootNamespace>
+        <AssemblyName>ShoeStore</AssemblyName>
+        <ApplicationIcon>Images\Icon.ico</ApplicationIcon>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="EntityFramework" Version="6.4.4" />
+        <ProjectReference Include="..\PurchaseLibrary\PurchaseLibrary.csproj" />
+        <Reference Include="System.Configuration" />
+        <Reference Include="System.ComponentModel.DataAnnotations" />
+        <Resource Include="Images\Icon.ico;Images\Icon.png" />
+        <Content Include="Images\**\*" Exclude="Images\Icon.ico;Images\Icon.png">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="..\Database\ShoesDB_Shirokova.sql" Link="Database\ShoesDB_Shirokova.sql">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+    </ItemGroup>
+</Project>

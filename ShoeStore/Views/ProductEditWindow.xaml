@@ -1,0 +1,93 @@
+<Window
+    x:Class="ShoeStore.Views.ProductEditWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    FontFamily="Times New Roman"
+    FontSize="16"
+    WindowStartupLocation="CenterScreen"
+    Icon="pack://application:,,,/Images/Icon.ico"
+    Title="Товар"
+    Width="755"
+    Height="735"
+    MinWidth="650"
+    MinHeight="550">
+    <DockPanel Margin="16">
+        <Border Background="#7FFF00" DockPanel.Dock="Top" Padding="10">
+            <TextBlock x:Name="Heading" FontWeight="Bold" FontSize="23" />
+        </Border>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button
+                Content="Сохранить"
+                Click="Save"
+                IsDefault="True"
+                Background="#00FA9A" />
+            <Button Content="Назад" IsCancel="True" Background="White" />
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid Margin="0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="245" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,12,0">
+                    <StackPanel x:Name="IDPanel">
+                        <Label Content="ID" />
+                        <TextBox x:Name="IDBox" IsReadOnly="True" />
+                    </StackPanel>
+                    <Label Content="Артикул" />
+                    <TextBox x:Name="Article" MaxLength="255" />
+                    <Label Content="Наименование товара" />
+                    <TextBox x:Name="NameBox" MaxLength="255" />
+                    <Label Content="Категория" />
+                    <ComboBox x:Name="CategoryBox" DisplayMemberPath="Name" SelectedValuePath="ID" />
+                    <Label Content="Тип обуви" />
+                    <ComboBox x:Name="TypeBox" DisplayMemberPath="Name" SelectedValuePath="ID" />
+                    <Label Content="Описание" />
+                    <TextBox
+                        x:Name="Description"
+                        MaxLength="255"
+                        TextWrapping="Wrap"
+                        AcceptsReturn="True"
+                        Height="70" />
+                    <Label Content="Производитель" />
+                    <ComboBox x:Name="ManufacturerBox" DisplayMemberPath="Name" SelectedValuePath="ID" />
+                    <Label Content="Поставщик" />
+                    <ComboBox x:Name="SupplierBox" DisplayMemberPath="Name" SelectedValuePath="ID" />
+                    <Label Content="Цена, руб." />
+                    <TextBox x:Name="Price" />
+                    <Label Content="Единица измерения" />
+                    <TextBox x:Name="Unit" MaxLength="255" />
+                    <Label Content="Скидка, %" />
+                    <TextBox x:Name="Discount" />
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <Label Content="Фото товара" />
+                    <Border BorderBrush="#AAA" BorderThickness="1" Height="160">
+                        <Image x:Name="Preview" Stretch="Uniform" />
+                    </Border>
+                    <Button Content="Выбрать / заменить фото" Click="SelectPhoto" />
+                    <Label Content="Количество по размерам" />
+                    <TextBlock Text="Введите остатки в столбце «Кол-во»." TextWrapping="Wrap" Margin="3" />
+                    <DataGrid
+                        x:Name="SizeGrid"
+                        AutoGenerateColumns="False"
+                        CanUserAddRows="False"
+                        CanUserDeleteRows="False"
+                        Height="340">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn
+                                Header="Размер"
+                                Binding="{Binding Number}"
+                                IsReadOnly="True"
+                                Width="*" />
+                            <DataGridTextColumn
+                                Header="Кол-во"
+                                Binding="{Binding Count,UpdateSourceTrigger=PropertyChanged}"
+                                Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
